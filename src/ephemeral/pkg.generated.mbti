@@ -11,11 +11,12 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct EphemeralEntry {
   value : @types.Value
   timestamp : Double
   peer : @types.PeerId
-} derive(Eq, @debug.Debug)
+}
 
 pub(all) struct EphemeralStore {
   data : Map[String, Map[String, EphemeralEntry]]
@@ -30,4 +31,3 @@ pub fn EphemeralStore::set(Self, String, String, @types.Value, Double, @types.Pe
 // Type aliases
 
 // Traits
-

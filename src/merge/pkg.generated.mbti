@@ -17,15 +17,16 @@ pub fn resolve_lww(@types.Event, @types.Event) -> @types.Event
 // Errors
 
 // Types and methods
-type ConflictKey derive(Eq, Hash)
+#derive(Eq, Hash)
+type ConflictKey
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MergeOp {
   SetCell(tbl~ : String, row_id~ : String, col~ : String, value~ : @types.Value)
   InsertRow(tbl~ : String, row_id~ : String, values~ : Array[(String, @types.Value)])
   DeleteRow(tbl~ : String, row_id~ : String)
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

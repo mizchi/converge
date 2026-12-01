@@ -10,43 +10,49 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct Event {
   id : EventId
   deps : Array[EventId]
-  lamport : Int
+  lamport : Int32
   op : RowOp
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct EventId {
   peer : PeerId
-  counter : Int
-} derive(Compare, Eq, Hash, @debug.Debug)
+  counter : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EventRun {
   peer : PeerId
-  counter_start : Int
-  lamport_start : Int
+  counter_start : Int32
+  lamport_start : Int32
   deps : Array[EventId]
   ops : Array[RowOp]
-} derive(Eq, @debug.Debug)
+}
 
-pub(all) struct PeerId(String) derive(Compare, Eq, Hash, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PeerId(String)
+pub fn PeerId::compare(Self, Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RowOp {
   Insert(tbl~ : String, row_id~ : String, values~ : Array[(String, Value)])
   Update(tbl~ : String, row_id~ : String, col~ : String, value~ : Value)
   Delete(tbl~ : String, row_id~ : String)
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Value {
   Null
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   Float(Double)
   Str(String)
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

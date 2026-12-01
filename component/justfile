@@ -1,16 +1,19 @@
 # converge component justfile
 
 moon_component := env("MOON_COMPONENT", "moon-component")
-wasm := "_build/wasm/release/build/impl/impl.wasm"
+wasm := "../_build/wasm/release/build/converge/impl/impl.wasm"
+embedded := "../_build/converge-embedded.wasm"
 out := "converge-component.wasm"
 
-# Build wasm core module
+# Build the core module in the MoonBit workspace
 build-wasm:
-  moon build --target wasm --release
+  cd .. && moon build --target wasm --release
 
 # Create component from core wasm
 build: build-wasm
-  {{moon_component}} componentize {{wasm}} --wit wit --world converge-world -o {{out}}
+  wasm-tools component embed wit {{wasm}} --world converge-world -o {{embedded}}
+  wasm-tools component new {{embedded}} -o {{out}}
+  wasm-tools validate {{out}}
 
 # Regenerate bindings from WIT (requires moon-component CLI)
 generate:
@@ -19,7 +22,7 @@ generate:
 
 # Transpile component to JS for testing
 transpile: build
-  npx jco transpile {{out}} -o test/gen
+  npm exec --yes --package=@bytecodealliance/jco@1.15.4 -- jco transpile {{out}} --name converge-component -o test/gen
 
 # Run Node.js test
 test: transpile

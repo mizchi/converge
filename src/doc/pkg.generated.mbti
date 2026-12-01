@@ -19,17 +19,16 @@ pub(all) struct CrdtDoc {
   clock : @clock.LamportClock
   graph : @graph.EventGraph
   oplog : @oplog.OpLog
-  mut counter : Int
+  mut counter : Int32
 }
 pub fn CrdtDoc::delete(Self, tbl~ : String, row_id~ : String) -> @types.Event
-pub fn CrdtDoc::get_pending(Self, Map[@types.PeerId, Int]) -> Array[@types.EventRun]
+pub fn CrdtDoc::get_pending(Self, Map[@types.PeerId, Int32]) -> Array[@types.EventRun]
 pub fn CrdtDoc::insert(Self, tbl~ : String, row_id~ : String, values~ : Array[(String, @types.Value)]) -> @types.Event
 pub fn CrdtDoc::merge_remote(Self, Array[@types.EventRun]) -> Array[@merge.MergeOp]
 pub fn CrdtDoc::new(peer_id~ : String) -> Self
-pub fn CrdtDoc::sync_state(Self) -> (Array[@types.EventId], Map[@types.PeerId, Int])
+pub fn CrdtDoc::sync_state(Self) -> (Array[@types.EventId], Map[@types.PeerId, Int32])
 pub fn CrdtDoc::update(Self, tbl~ : String, row_id~ : String, col~ : String, value~ : @types.Value) -> @types.Event
 
 // Type aliases
 
 // Traits
-
