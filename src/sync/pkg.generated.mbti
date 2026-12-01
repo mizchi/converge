@@ -14,27 +14,32 @@ import {
 pub(all) struct InMemoryTransport {
   events : Array[@types.Event]
   frontier : Array[@types.EventId]
-  peer_versions : Map[@types.PeerId, Int]
+  peer_versions : Map[@types.PeerId, Int32]
 }
 pub fn InMemoryTransport::new() -> Self
+pub fn InMemoryTransport::pull(Self, PullRequest) -> PullResponse raise
+pub fn InMemoryTransport::push(Self, PushRequest) -> Unit raise
 pub impl SyncTransport for InMemoryTransport
 
+#derive(@debug.Debug)
 pub(all) struct PullRequest {
   peer_id : @types.PeerId
-  known_peers : Map[@types.PeerId, Int]
-} derive(@debug.Debug)
+  known_peers : Map[@types.PeerId, Int32]
+}
 
+#derive(@debug.Debug)
 pub(all) struct PullResponse {
   events : Array[@types.EventRun]
   server_frontier : Array[@types.EventId]
   has_more : Bool
-} derive(@debug.Debug)
+}
 
+#derive(@debug.Debug)
 pub(all) struct PushRequest {
   peer_id : @types.PeerId
   events : Array[@types.EventRun]
   frontier : Array[@types.EventId]
-} derive(@debug.Debug)
+}
 
 // Type aliases
 
@@ -43,4 +48,3 @@ pub(open) trait SyncTransport {
   fn push(Self, PushRequest) -> Unit raise
   fn pull(Self, PullRequest) -> PullResponse raise
 }
-

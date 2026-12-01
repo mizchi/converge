@@ -35,7 +35,7 @@ WIT (WebAssembly Interface Types) で型付けされた CRDT sync engine を、�
 
 - [MoonBit](https://www.moonbitlang.com/) toolchain
 - [wasm-tools](https://github.com/bytecodealliance/wasm-tools)
-- [jco](https://github.com/bytecodealliance/jco) (JS transpile / テスト用)
+- [Node.js](https://nodejs.org/) と npm (JS transpile / テスト用)
 - [just](https://github.com/casey/just) (タスクランナー)
 
 ## Build

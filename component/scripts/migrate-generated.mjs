@@ -9,7 +9,14 @@ function update(path, transform) {
 }
 
 update("impl/bindings.mbt", (source) =>
-  source.replaceAll("derive(Show, Eq)", "derive(Debug, Eq)"),
+  source
+    .replaceAll("derive(Show, Eq)", "derive(Debug, Eq)")
+    .replace(/^(?<!#export_name[^\n]*\n)pub fn cabi_realloc\(/m, '#export_name("cabi_realloc")\n$&')
+    .replace(/^(?<!#export_name[^\n]*\n)pub fn wasmExport([A-Z]\w*)\(/gm, (declaration, name) => {
+      const exportName = name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+      return `#export_name("mizchi:converge/converge@0.1.0#${exportName}")\n${declaration}`;
+    })
+    .replace(/\n\/\/\/\|\nfn main \{\n  \(\)\n\}\n$/, ""),
 );
 
 const unitStores = [

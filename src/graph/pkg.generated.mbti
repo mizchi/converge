@@ -23,4 +23,3 @@ pub fn EventGraph::new() -> Self
 // Type aliases
 
 // Traits
-

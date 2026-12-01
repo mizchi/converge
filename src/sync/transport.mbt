@@ -10,12 +10,12 @@ pub(open) trait SyncTransport {
 pub(all) struct InMemoryTransport {
   events : Array[@types.Event]
   frontier : Array[@types.EventId]
-  peer_versions : Map[@types.PeerId, Int]
+  peer_versions : Map[@types.PeerId, Int32]
 }
 
 ///|
 pub fn InMemoryTransport::new() -> InMemoryTransport {
-  { events: [], frontier: [], peer_versions: Map([]) }
+  { events: [], frontier: [], peer_versions: Map([]), }
 }
 
 ///|
@@ -52,5 +52,8 @@ pub impl SyncTransport for InMemoryTransport with fn pull(
   // Sort by lamport for deterministic order
   result.sort_by(fn(a, b) { a.lamport.compare(b.lamport) })
   let runs = @oplog.compress(result)
-  { events: runs, server_frontier: self.frontier.copy(), has_more: false }
+  { events: runs, server_frontier: self.frontier.copy(), has_more: false, }
 }
+
+///|
+pub extend InMemoryTransport with SyncTransport::{push, pull}

@@ -2,6 +2,7 @@
 // DO NOT EDIT - this file is regenerated
 
 ///| Re-export cabi_realloc for wasm linking
+#export_name("cabi_realloc")
 pub fn cabi_realloc(
   old_ptr : Int,
   old_size : Int,
@@ -134,11 +135,13 @@ pub(all) enum Value {
   ValStr(String)
 } derive(Debug, Eq)
 
+#export_name("mizchi:converge/converge@0.1.0#create-doc")
 pub fn wasmExportCreateDoc(peer_id_ptr : Int, peer_id_len : Int) -> Int {
   let peer_id = @cabi.cabi_lift_string(peer_id_ptr, peer_id_len)
   create_doc(peer_id).reinterpret_as_int()
 }
 
+#export_name("mizchi:converge/converge@0.1.0#doc-delete")
 pub fn wasmExportDocDelete(handle : Int, tbl_ptr : Int, tbl_len : Int, row_id_ptr : Int, row_id_len : Int) -> Int {
   let tbl = @cabi.cabi_lift_string(tbl_ptr, tbl_len)
   let row_id = @cabi.cabi_lift_string(row_id_ptr, row_id_len)
@@ -250,6 +253,7 @@ pub fn wasmExportDocDelete(handle : Int, tbl_ptr : Int, tbl_len : Int, row_id_pt
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#doc-get-pending")
 pub fn wasmExportDocGetPending(handle : Int, known_ptr : Int, known_len : Int) -> Int {
   let known : Array[PeerVersion] = {
     let arr : Array[PeerVersion] = Array::new(capacity=known_len)
@@ -383,6 +387,7 @@ pub fn wasmExportDocGetPending(handle : Int, known_ptr : Int, known_len : Int) -
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#doc-insert")
 pub fn wasmExportDocInsert(handle : Int, tbl_ptr : Int, tbl_len : Int, row_id_ptr : Int, row_id_len : Int, values_ptr : Int, values_len : Int) -> Int {
   let tbl = @cabi.cabi_lift_string(tbl_ptr, tbl_len)
   let row_id = @cabi.cabi_lift_string(row_id_ptr, row_id_len)
@@ -509,6 +514,7 @@ pub fn wasmExportDocInsert(handle : Int, tbl_ptr : Int, tbl_len : Int, row_id_pt
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#doc-merge-remote")
 pub fn wasmExportDocMergeRemote(handle : Int, events_ptr : Int, events_len : Int) -> Int {
   let events : Array[EventRun] = {
     let arr : Array[EventRun] = Array::new(capacity=events_len)
@@ -636,6 +642,7 @@ pub fn wasmExportDocMergeRemote(handle : Int, events_ptr : Int, events_len : Int
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#doc-sync-state")
 pub fn wasmExportDocSyncState(handle : Int) -> Int {
   let result = doc_sync_state(handle.reinterpret_as_uint())
   let retptr = @cabi.cabi_realloc(0, 0, 4, 16)
@@ -667,6 +674,7 @@ pub fn wasmExportDocSyncState(handle : Int) -> Int {
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#doc-update")
 pub fn wasmExportDocUpdate(handle : Int, tbl_ptr : Int, tbl_len : Int, row_id_ptr : Int, row_id_len : Int, col_ptr : Int, col_len : Int, val_disc : Int, val_p0 : Int64, val_p1 : Int) -> Int {
   let tbl = @cabi.cabi_lift_string(tbl_ptr, tbl_len)
   let row_id = @cabi.cabi_lift_string(row_id_ptr, row_id_len)
@@ -787,6 +795,7 @@ pub fn wasmExportDocUpdate(handle : Int, tbl_ptr : Int, tbl_len : Int, row_id_pt
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#ephemeral-get")
 pub fn wasmExportEphemeralGet(handle : Int, ns_ptr : Int, ns_len : Int, key_ptr : Int, key_len : Int) -> Int {
   let ns = @cabi.cabi_lift_string(ns_ptr, ns_len)
   let key = @cabi.cabi_lift_string(key_ptr, key_len)
@@ -829,6 +838,7 @@ pub fn wasmExportEphemeralGet(handle : Int, ns_ptr : Int, ns_len : Int, key_ptr 
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#ephemeral-get-all")
 pub fn wasmExportEphemeralGetAll(handle : Int, ns_ptr : Int, ns_len : Int) -> Int {
   let ns = @cabi.cabi_lift_string(ns_ptr, ns_len)
   let result = ephemeral_get_all(handle.reinterpret_as_uint(), ns)
@@ -873,6 +883,7 @@ pub fn wasmExportEphemeralGetAll(handle : Int, ns_ptr : Int, ns_len : Int) -> In
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#ephemeral-merge")
 pub fn wasmExportEphemeralMerge(handle : Int, entries_ptr : Int, entries_len : Int) -> Int {
   let entries : Array[EphemeralRemoteEntry] = {
     let arr : Array[EphemeralRemoteEntry] = Array::new(capacity=entries_len)
@@ -934,6 +945,7 @@ pub fn wasmExportEphemeralMerge(handle : Int, entries_ptr : Int, entries_len : I
   retptr
 }
 
+#export_name("mizchi:converge/converge@0.1.0#ephemeral-set")
 pub fn wasmExportEphemeralSet(handle : Int, ns_ptr : Int, ns_len : Int, key_ptr : Int, key_len : Int, val_disc : Int, val_p0 : Int64, val_p1 : Int, timestamp : Double) -> Int {
   let ns = @cabi.cabi_lift_string(ns_ptr, ns_len)
   let key = @cabi.cabi_lift_string(key_ptr, key_len)
@@ -977,9 +989,4 @@ pub fn wasmExportEphemeralSet(handle : Int, ns_ptr : Int, ns_len : Int, key_ptr 
       @cabi.cabi_write_i32(retptr + 32, str_ptr)
       @cabi.cabi_write_i32(retptr + 32 + 4, str_len)
   retptr
-}
-
-///|
-fn main {
-  ()
 }

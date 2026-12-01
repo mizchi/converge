@@ -15,13 +15,12 @@ pub fn expand(Array[@types.EventRun]) -> Array[@types.Event]
 // Types and methods
 pub(all) struct OpLog {
   runs : Array[@types.EventRun]
-  peer_versions : Map[@types.PeerId, Int]
+  peer_versions : Map[@types.PeerId, Int32]
 }
 pub fn OpLog::append(Self, @types.Event) -> Unit
-pub fn OpLog::events_after(Self, Map[@types.PeerId, Int]) -> Array[@types.EventRun]
+pub fn OpLog::events_after(Self, Map[@types.PeerId, Int32]) -> Array[@types.EventRun]
 pub fn OpLog::new() -> Self
 
 // Type aliases
 
 // Traits
-
