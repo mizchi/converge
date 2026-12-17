@@ -11,30 +11,30 @@ let tick_ms = 16
 ///|
 /// A packet in flight: entries + scheduled arrival tick
 priv struct InFlightPacket {
-  arrival_tick : Int
+  arrival_tick : Int32
   entries : Array[(String, String, EphemeralEntry)] // (ns, key, entry)
 }
 
 ///|
 /// Per-client network pipe with configurable one-way delay
 priv struct NetPipe {
-  delay_ticks : Int
+  delay_ticks : Int32
   queue : Array[InFlightPacket]
 }
 
 ///|
-fn NetPipe::new(ping_ms : Int) -> NetPipe {
+fn NetPipe::new(ping_ms : Int32) -> NetPipe {
   let delay = ping_ms / 2 / tick_ms
   // At least 1 tick delay for any non-zero ping
   let delay = if ping_ms > 0 && delay == 0 { 1 } else { delay }
-  { delay_ticks: delay, queue: [] }
+  { delay_ticks: delay, queue: [], }
 }
 
 ///|
 /// Enqueue a snapshot for delivery after delay
 fn NetPipe::send(
   self : NetPipe,
-  current_tick : Int,
+  current_tick : Int32,
   src : EphemeralStore,
   namespaces : Array[String],
 ) -> Unit {
@@ -45,16 +45,16 @@ fn NetPipe::send(
       entries.push((ns, key, entry))
     }
   }
-  self.queue.push({ arrival_tick: current_tick + self.delay_ticks, entries })
+  self.queue.push({ arrival_tick: current_tick + self.delay_ticks, entries, })
 }
 
 ///|
 /// Deliver all packets that have arrived by current_tick. Returns merge count.
 fn NetPipe::receive(
   self : NetPipe,
-  current_tick : Int,
+  current_tick : Int32,
   dst : EphemeralStore,
-) -> Int {
+) -> Int32 {
   let mut merged = 0
   let remaining : Array[InFlightPacket] = []
   for pkt in self.queue {
@@ -81,16 +81,16 @@ fn NetPipe::receive(
 /// Per-latency-class stats
 priv struct LatencyStats {
   label : String
-  player_count : Int
-  mut pos_mismatches : Int // ticks where position differs from truth
-  mut hp_mismatches : Int
-  mut alive_mismatches : Int
-  mut total_pos_error : Int // cumulative |true_x - view_x|
-  mut samples : Int // total (client, other_player, tick) comparisons
+  player_count : Int32
+  mut pos_mismatches : Int32 // ticks where position differs from truth
+  mut hp_mismatches : Int32
+  mut alive_mismatches : Int32
+  mut total_pos_error : Int32 // cumulative |true_x - view_x|
+  mut samples : Int32 // total (client, other_player, tick) comparisons
 }
 
 ///|
-fn LatencyStats::new(ping_ms : Int, player_count : Int) -> LatencyStats {
+fn LatencyStats::new(ping_ms : Int32, player_count : Int32) -> LatencyStats {
   {
     label: "\{ping_ms}ms",
     player_count,
@@ -108,17 +108,17 @@ fn LatencyStats::new(ping_ms : Int, player_count : Int) -> LatencyStats {
 /// ping_config: Array of (ping_ms, count) — e.g. [(30, 3), (100, 4), (200, 3)]
 /// Assigns players to teams round-robin.
 fn run_aram_with_latency(
-  ticks : Int,
+  ticks : Int32,
   rng : Rng,
-  ping_config : Array[(Int, Int)],
+  ping_config : Array[(Int32, Int32)],
 ) -> Array[LatencyStats] {
   let all_ns = [
     "pos", "hp", "gold", "alive", "monster_pos", "monster_hp", "monster_alive",
   ]
   // Build players with assigned pings
   let players : Array[PlayerState] = []
-  let pings : Array[Int] = []
-  let ping_class : Array[Int] = [] // index into ping_config
+  let pings : Array[Int32] = []
+  let ping_class : Array[Int32] = [] // index into ping_config
   let mut player_idx = 0
   for class_idx, config in ping_config {
     let (ping_ms, count) = config
@@ -167,7 +167,7 @@ fn run_aram_with_latency(
       let mx = 200 + rng.next_bound(600)
       let mid = "m\{monster_id_counter}"
       monster_id_counter += 1
-      monsters.push({ id: mid, x: mx, hp: monster_hp, alive: true })
+      monsters.push({ id: mid, x: mx, hp: monster_hp, alive: true, })
     }
     // 2. Respawns
     for p in players {
@@ -328,7 +328,7 @@ fn run_aram_with_latency(
 }
 
 ///|
-fn format_pct(num : Int, denom : Int) -> String {
+fn format_pct(num : Int32, denom : Int32) -> String {
   if denom == 0 {
     return "0.0"
   }
@@ -339,7 +339,7 @@ fn format_pct(num : Int, denom : Int) -> String {
 }
 
 ///|
-fn format_avg(total : Int, count : Int) -> String {
+fn format_avg(total : Int32, count : Int32) -> String {
   if count == 0 {
     return "0.0"
   }
@@ -354,7 +354,7 @@ fn format_avg(total : Int, count : Int) -> String {
 test "latency: inconsistency by ping class (500 ticks)" {
   let rng = Rng::new(42)
   let results = run_aram_with_latency(500, rng, [(30, 3), (80, 4), (200, 3)])
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   buf.write_string(
     "=== Latency Inconsistency Report (500 ticks, 10 players) ===\n",
   )

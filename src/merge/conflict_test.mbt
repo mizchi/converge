@@ -1,7 +1,7 @@
 ///|
-fn make_event(peer : String, counter : Int, lamport : Int) -> @types.Event {
+fn make_event(peer : String, counter : Int32, lamport : Int32) -> @types.Event {
   {
-    id: { peer: @types.PeerId(peer), counter },
+    id: { peer: @types.PeerId(peer), counter, },
     deps: [],
     lamport,
     op: @types.RowOp::Update(

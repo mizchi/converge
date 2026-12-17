@@ -9,7 +9,8 @@ let ephemeral_stores : Array[@ephemeral.EphemeralStore] = []
 ///|
 /// Create a new CRDT document and return its handle.
 /// Also creates a paired EphemeralStore at the same index.
-pub fn create_doc(peer_id : String) -> Int {
+#export_name("create_doc")
+pub fn create_doc(peer_id : String) -> Int32 {
   let doc = @doc.CrdtDoc::new(peer_id~)
   docs.push(doc)
   ephemeral_stores.push(@ephemeral.EphemeralStore::new())
@@ -18,8 +19,9 @@ pub fn create_doc(peer_id : String) -> Int {
 
 ///|
 /// Insert a row. values_json: [["col", value], ...]
+#export_name("doc_insert")
 pub fn doc_insert(
-  handle : Int,
+  handle : Int32,
   tbl : String,
   row_id : String,
   values_json : String,
@@ -31,8 +33,9 @@ pub fn doc_insert(
 
 ///|
 /// Update a cell
+#export_name("doc_update")
 pub fn doc_update(
-  handle : Int,
+  handle : Int32,
   tbl : String,
   row_id : String,
   col : String,
@@ -45,14 +48,16 @@ pub fn doc_update(
 
 ///|
 /// Delete a row
-pub fn doc_delete(handle : Int, tbl : String, row_id : String) -> String {
+#export_name("doc_delete")
+pub fn doc_delete(handle : Int32, tbl : String, row_id : String) -> String {
   let event = docs[handle].delete(tbl~, row_id~)
   event_to_json(event).stringify()
 }
 
 ///|
 /// Merge remote events, returns merge operations as JSON
-pub fn doc_merge_remote(handle : Int, events_json : String) -> String {
+#export_name("doc_merge_remote")
+pub fn doc_merge_remote(handle : Int32, events_json : String) -> String {
   let runs = parse_event_runs(events_json)
   let ops = docs[handle].merge_remote(runs)
   ops_to_json(ops).stringify()
@@ -60,7 +65,8 @@ pub fn doc_merge_remote(handle : Int, events_json : String) -> String {
 
 ///|
 /// Get pending events for sync
-pub fn doc_get_pending(handle : Int, known_json : String) -> String {
+#export_name("doc_get_pending")
+pub fn doc_get_pending(handle : Int32, known_json : String) -> String {
   let known = parse_known_peers(known_json)
   let runs = docs[handle].get_pending(known)
   runs_to_json(runs).stringify()
@@ -68,7 +74,8 @@ pub fn doc_get_pending(handle : Int, known_json : String) -> String {
 
 ///|
 /// Get current sync state
-pub fn doc_sync_state(handle : Int) -> String {
+#export_name("doc_sync_state")
+pub fn doc_sync_state(handle : Int32) -> String {
   let (frontier, versions) = docs[handle].sync_state()
   sync_state_to_json(frontier, versions).stringify()
 }
@@ -232,7 +239,7 @@ fn runs_to_json(runs : Array[@types.EventRun]) -> Json {
 ///|
 fn sync_state_to_json(
   frontier : Array[@types.EventId],
-  versions : Map[@types.PeerId, Int],
+  versions : Map[@types.PeerId, Int32],
 ) -> Json {
   let frontier_json = Json::array(frontier.map(event_id_to_json))
   let versions_json : Map[String, Json] = Map([])
@@ -281,7 +288,7 @@ fn parse_event_ids(json : Json) -> Array[@types.EventId] {
       pair[1] is Number(counter, ..) else {
       continue
     }
-    result.push({ peer: @types.PeerId(peer_str), counter: counter.to_int() })
+    result.push({ peer: @types.PeerId(peer_str), counter: counter.to_int(), })
   }
   result
 }
@@ -338,8 +345,8 @@ fn parse_values_from_json(json : Json) -> Array[(String, @types.Value)] {
 }
 
 ///|
-fn parse_known_peers(s : String) -> Map[@types.PeerId, Int] {
-  let result : Map[@types.PeerId, Int] = Map([])
+fn parse_known_peers(s : String) -> Map[@types.PeerId, Int32] {
+  let result : Map[@types.PeerId, Int32] = Map([])
   let json = try! @json.parse(s)
   guard json is Object(obj) else { return result }
   for key, val in obj {
@@ -353,8 +360,9 @@ fn parse_known_peers(s : String) -> Map[@types.PeerId, Int] {
 
 ///|
 /// Set an ephemeral value. Returns the entry as JSON.
+#export_name("ephemeral_set")
 pub fn ephemeral_set(
-  handle : Int,
+  handle : Int32,
   ns : String,
   key : String,
   value_json : String,
@@ -365,12 +373,13 @@ pub fn ephemeral_set(
   let peer = @types.PeerId(peer_str)
   let value = parse_value(value_json)
   store.set(ns, key, value, timestamp, peer)
-  ephemeral_entry_to_json(key, { value, timestamp, peer }).stringify()
+  ephemeral_entry_to_json(key, { value, timestamp, peer, }).stringify()
 }
 
 ///|
 /// Get a single ephemeral entry. Returns JSON or "null".
-pub fn ephemeral_get(handle : Int, ns : String, key : String) -> String {
+#export_name("ephemeral_get")
+pub fn ephemeral_get(handle : Int32, ns : String, key : String) -> String {
   let store = ephemeral_stores[handle]
   match store.get(ns, key) {
     Some(entry) => ephemeral_entry_to_json(key, entry).stringify()
@@ -380,7 +389,8 @@ pub fn ephemeral_get(handle : Int, ns : String, key : String) -> String {
 
 ///|
 /// Get all entries in a namespace. Returns JSON object.
-pub fn ephemeral_get_all(handle : Int, ns : String) -> String {
+#export_name("ephemeral_get_all")
+pub fn ephemeral_get_all(handle : Int32, ns : String) -> String {
   let store = ephemeral_stores[handle]
   let entries = store.get_all(ns)
   let result : Map[String, Json] = Map([])
@@ -393,7 +403,8 @@ pub fn ephemeral_get_all(handle : Int, ns : String) -> String {
 ///|
 /// Merge remote ephemeral entries. entries_json: {"ns": {"key": {value, timestamp, peer}, ...}, ...}
 /// Returns JSON with changed entries only.
-pub fn ephemeral_merge(handle : Int, entries_json : String) -> String {
+#export_name("ephemeral_merge")
+pub fn ephemeral_merge(handle : Int32, entries_json : String) -> String {
   let store = ephemeral_stores[handle]
   let json = try! @json.parse(entries_json)
   let changed : Map[String, Json] = Map([])

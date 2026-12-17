@@ -2,12 +2,12 @@
 /// OpLog: event accumulator with RLE compression
 pub(all) struct OpLog {
   runs : Array[@types.EventRun]
-  peer_versions : Map[@types.PeerId, Int]
+  peer_versions : Map[@types.PeerId, Int32]
 }
 
 ///|
 pub fn OpLog::new() -> OpLog {
-  { runs: [], peer_versions: {} }
+  { runs: [], peer_versions: {}, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn OpLog::append(self : OpLog, event : @types.Event) -> Unit {
 /// Get events after known peer versions (for sync)
 pub fn OpLog::events_after(
   self : OpLog,
-  known : Map[@types.PeerId, Int],
+  known : Map[@types.PeerId, Int32],
 ) -> Array[@types.EventRun] {
   let result : Array[@types.EventRun] = []
   for run in self.runs {
@@ -63,7 +63,7 @@ pub fn OpLog::events_after(
       let skip = known_counter - run.counter_start + 1
       let new_ops = run.ops[skip:].to_owned()
       let new_deps : Array[@types.EventId] = [
-        { peer: run.peer, counter: known_counter },
+        { peer: run.peer, counter: known_counter, },
       ]
       result.push({
         peer: run.peer,

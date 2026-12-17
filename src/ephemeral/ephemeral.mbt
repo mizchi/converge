@@ -2,11 +2,12 @@
 /// An entry in the ephemeral store, representing a single LWW register.
 /// Uses timestamp + peer_id for conflict resolution (higher timestamp wins,
 /// ties broken by lexicographic peer_id comparison).
+#derive(Eq, Debug)
 pub(all) struct EphemeralEntry {
   value : @types.Value
   timestamp : Double
   peer : @types.PeerId
-} derive(Eq, Debug)
+}
 
 ///|
 /// Ephemeral state store using Last-Writer-Wins (LWW) registers.
@@ -23,7 +24,7 @@ pub(all) struct EphemeralStore {
 ///|
 /// Create a new empty EphemeralStore.
 pub fn EphemeralStore::new() -> EphemeralStore {
-  { data: Map([]) }
+  { data: Map([]), }
 }
 
 ///|
@@ -52,7 +53,7 @@ pub fn EphemeralStore::set(
   peer : @types.PeerId,
 ) -> Unit {
   let ns_map = self.get_or_create_ns(ns)
-  ns_map[key] = { value, timestamp, peer }
+  ns_map[key] = { value, timestamp, peer, }
 }
 
 ///|

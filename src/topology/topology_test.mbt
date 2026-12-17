@@ -6,7 +6,7 @@ test "star: 5 peers converge after drain phase" {
   let config : @topology.SimConfig = {
     num_peers: 5,
     ticks: 50,
-    ping_config: [{ ping_ms: 30, count: 5 }],
+    ping_config: [{ ping_ms: 30, count: 5, }],
     write_interval: 1,
     namespaces: ["state"],
   }
@@ -24,7 +24,7 @@ test "star: 5 peers mixed latency converge" {
   let config : @topology.SimConfig = {
     num_peers: 5,
     ticks: 80,
-    ping_config: [{ ping_ms: 30, count: 2 }, { ping_ms: 200, count: 3 }],
+    ping_config: [{ ping_ms: 30, count: 2, }, { ping_ms: 200, count: 3, }],
     write_interval: 1,
     namespaces: ["state"],
   }
@@ -40,7 +40,7 @@ test "gossip: 10 peers (fanout=3) converge after drain" {
     base: {
       num_peers: 10,
       ticks: 100,
-      ping_config: [{ ping_ms: 30, count: 10 }],
+      ping_config: [{ ping_ms: 30, count: 10, }],
       write_interval: 1,
       namespaces: ["state"],
     },
@@ -59,7 +59,7 @@ test "gossip vs star: both converge" {
   let star_config : @topology.SimConfig = {
     num_peers: 8,
     ticks: 60,
-    ping_config: [{ ping_ms: 30, count: 8 }],
+    ping_config: [{ ping_ms: 30, count: 8, }],
     write_interval: 3,
     namespaces: ["data"],
   }
@@ -67,7 +67,7 @@ test "gossip vs star: both converge" {
     base: {
       num_peers: 8,
       ticks: 60,
-      ping_config: [{ ping_ms: 30, count: 8 }],
+      ping_config: [{ ping_ms: 30, count: 8, }],
       write_interval: 3,
       namespaces: ["data"],
     },
@@ -91,7 +91,7 @@ test "mesh: 5 peers converge" {
   let config : @topology.SimConfig = {
     num_peers: 5,
     ticks: 50,
-    ping_config: [{ ping_ms: 30, count: 5 }],
+    ping_config: [{ ping_ms: 30, count: 5, }],
     write_interval: 1,
     namespaces: ["state"],
   }
@@ -106,7 +106,7 @@ test "mesh: message count > star" {
   let config : @topology.SimConfig = {
     num_peers: 5,
     ticks: 50,
-    ping_config: [{ ping_ms: 30, count: 5 }],
+    ping_config: [{ ping_ms: 30, count: 5, }],
     write_interval: 1,
     namespaces: ["state"],
   }
@@ -121,7 +121,7 @@ test "mesh: message count > star" {
 
 ///|
 test "filtered_star: peers see only subscribed ns" {
-  let subs : Map[Int, Array[String]] = Map([])
+  let subs : Map[Int32, Array[String]] = Map([])
   subs[0] = ["pos"]
   subs[1] = ["hp"]
   subs[2] = ["pos", "hp"]
@@ -131,7 +131,7 @@ test "filtered_star: peers see only subscribed ns" {
     base: {
       num_peers: 5,
       ticks: 50,
-      ping_config: [{ ping_ms: 30, count: 5 }],
+      ping_config: [{ ping_ms: 30, count: 5, }],
       write_interval: 1,
       namespaces: ["pos", "hp"],
     },
@@ -145,7 +145,7 @@ test "filtered_star: peers see only subscribed ns" {
 
 ///|
 test "filtered_star: filtered convergence" {
-  let subs : Map[Int, Array[String]] = Map([])
+  let subs : Map[Int32, Array[String]] = Map([])
   subs[0] = ["alpha"]
   subs[1] = ["beta"]
   subs[2] = ["alpha", "beta"]
@@ -153,7 +153,7 @@ test "filtered_star: filtered convergence" {
     base: {
       num_peers: 3,
       ticks: 40,
-      ping_config: [{ ping_ms: 30, count: 3 }],
+      ping_config: [{ ping_ms: 30, count: 3, }],
       write_interval: 1,
       namespaces: ["alpha", "beta"],
     },
@@ -170,7 +170,7 @@ test "partition: diverge during partition" {
     base: {
       num_peers: 4,
       ticks: 80,
-      ping_config: [{ ping_ms: 30, count: 4 }],
+      ping_config: [{ ping_ms: 30, count: 4, }],
       write_interval: 1,
       namespaces: ["state"],
     },
@@ -190,7 +190,7 @@ test "partition: reconverge after reconnect" {
     base: {
       num_peers: 4,
       ticks: 80,
-      ping_config: [{ ping_ms: 30, count: 4 }],
+      ping_config: [{ ping_ms: 30, count: 4, }],
       write_interval: 1,
       namespaces: ["state"],
     },
@@ -209,7 +209,7 @@ test "partition: convergence report" {
     base: {
       num_peers: 4,
       ticks: 80,
-      ping_config: [{ ping_ms: 30, count: 4 }],
+      ping_config: [{ ping_ms: 30, count: 4, }],
       write_interval: 2,
       namespaces: ["state"],
     },
@@ -218,7 +218,7 @@ test "partition: convergence report" {
     partitioned_peers: [2, 3],
   }
   let result = @topology.run_partition(config, 42)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   buf.write_string("=== Partition Report ===\n")
   buf.write_string(
     "partition: tick \{config.partition_at_tick}-\{config.reconnect_at_tick}, peers: \{Repr(config.partitioned_peers)}\n",
@@ -243,12 +243,12 @@ test "star: convergence report" {
   let config : @topology.SimConfig = {
     num_peers: 5,
     ticks: 60,
-    ping_config: [{ ping_ms: 30, count: 3 }, { ping_ms: 200, count: 2 }],
+    ping_config: [{ ping_ms: 30, count: 3, }, { ping_ms: 200, count: 2, }],
     write_interval: 2,
     namespaces: ["pos", "hp"],
   }
   let result = @topology.run_star(config, 42)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   buf.write_string("=== Star Relay Report ===\n")
   buf.write_string(
     "convergence_tick: \{result.convergence_tick}, total_messages: \{result.total_messages}\n",

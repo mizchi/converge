@@ -2,7 +2,7 @@
 test "EventGraph: add single event" {
   let g = @graph.EventGraph::new()
   let event : @types.Event = {
-    id: { peer: @types.PeerId("a"), counter: 0 },
+    id: { peer: @types.PeerId("a"), counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -19,7 +19,7 @@ test "EventGraph: linear chain updates frontier" {
   let g = @graph.EventGraph::new()
   let peer = @types.PeerId("a")
   let e0 : @types.Event = {
-    id: { peer, counter: 0 },
+    id: { peer, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -27,8 +27,8 @@ test "EventGraph: linear chain updates frontier" {
     ]),
   }
   let e1 : @types.Event = {
-    id: { peer, counter: 1 },
-    deps: [{ peer, counter: 0 }],
+    id: { peer, counter: 1, },
+    deps: [{ peer, counter: 0, }],
     lamport: 2,
     op: @types.RowOp::Update(
       tbl="t",
@@ -47,7 +47,7 @@ test "EventGraph: linear chain updates frontier" {
 test "EventGraph: concurrent events create multi-frontier" {
   let g = @graph.EventGraph::new()
   let root : @types.Event = {
-    id: { peer: @types.PeerId("a"), counter: 0 },
+    id: { peer: @types.PeerId("a"), counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -57,7 +57,7 @@ test "EventGraph: concurrent events create multi-frontier" {
   g.add_event(root)
   // Two concurrent edits from different peers, both depend on root
   let e_a : @types.Event = {
-    id: { peer: @types.PeerId("a"), counter: 1 },
+    id: { peer: @types.PeerId("a"), counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -68,7 +68,7 @@ test "EventGraph: concurrent events create multi-frontier" {
     ),
   }
   let e_b : @types.Event = {
-    id: { peer: @types.PeerId("b"), counter: 0 },
+    id: { peer: @types.PeerId("b"), counter: 0, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -87,7 +87,7 @@ test "EventGraph: concurrent events create multi-frontier" {
 test "EventGraph::find_lca with common ancestor" {
   let g = @graph.EventGraph::new()
   let root : @types.Event = {
-    id: { peer: @types.PeerId("a"), counter: 0 },
+    id: { peer: @types.PeerId("a"), counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -95,7 +95,7 @@ test "EventGraph::find_lca with common ancestor" {
     ]),
   }
   let e_a : @types.Event = {
-    id: { peer: @types.PeerId("a"), counter: 1 },
+    id: { peer: @types.PeerId("a"), counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -106,7 +106,7 @@ test "EventGraph::find_lca with common ancestor" {
     ),
   }
   let e_b : @types.Event = {
-    id: { peer: @types.PeerId("b"), counter: 0 },
+    id: { peer: @types.PeerId("b"), counter: 0, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -130,7 +130,7 @@ test "EventGraph::events_since collects and sorts" {
   let peer_a = @types.PeerId("a")
   let peer_b = @types.PeerId("b")
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -138,7 +138,7 @@ test "EventGraph::events_since collects and sorts" {
     ]),
   }
   let e1 : @types.Event = {
-    id: { peer: peer_a, counter: 1 },
+    id: { peer: peer_a, counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -149,7 +149,7 @@ test "EventGraph::events_since collects and sorts" {
     ),
   }
   let e2 : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [root.id],
     lamport: 3,
     op: @types.RowOp::Update(
@@ -177,7 +177,7 @@ test "EventGraph::find_lca with multi-ancestor (3 peers)" {
   let peer_c = @types.PeerId("c")
   // Root event
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -187,7 +187,7 @@ test "EventGraph::find_lca with multi-ancestor (3 peers)" {
   g.add_event(root)
   // Three concurrent branches from root
   let e_a : @types.Event = {
-    id: { peer: peer_a, counter: 1 },
+    id: { peer: peer_a, counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -198,7 +198,7 @@ test "EventGraph::find_lca with multi-ancestor (3 peers)" {
     ),
   }
   let e_b : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -209,7 +209,7 @@ test "EventGraph::find_lca with multi-ancestor (3 peers)" {
     ),
   }
   let e_c : @types.Event = {
-    id: { peer: peer_c, counter: 0 },
+    id: { peer: peer_c, counter: 0, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -228,7 +228,7 @@ test "EventGraph::find_lca with multi-ancestor (3 peers)" {
   assert_eq(lca[0], root.id)
   // Merge event from b+c, then find LCA with a
   let merge_bc : @types.Event = {
-    id: { peer: peer_b, counter: 1 },
+    id: { peer: peer_b, counter: 1, },
     deps: [e_b.id, e_c.id],
     lamport: 3,
     op: @types.RowOp::Update(

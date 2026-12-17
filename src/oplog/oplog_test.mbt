@@ -2,7 +2,7 @@
 test "compress: single event" {
   let events : Array[@types.Event] = [
     {
-      id: { peer: @types.PeerId("a"), counter: 0 },
+      id: { peer: @types.PeerId("a"), counter: 0, },
       deps: [],
       lamport: 1,
       op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -21,7 +21,7 @@ test "compress: consecutive events merge into one run" {
   let peer = @types.PeerId("a")
   let events : Array[@types.Event] = [
     {
-      id: { peer, counter: 0 },
+      id: { peer, counter: 0, },
       deps: [],
       lamport: 1,
       op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -29,8 +29,8 @@ test "compress: consecutive events merge into one run" {
       ]),
     },
     {
-      id: { peer, counter: 1 },
-      deps: [{ peer, counter: 0 }],
+      id: { peer, counter: 1, },
+      deps: [{ peer, counter: 0, }],
       lamport: 2,
       op: @types.RowOp::Update(
         tbl="t",
@@ -40,8 +40,8 @@ test "compress: consecutive events merge into one run" {
       ),
     },
     {
-      id: { peer, counter: 2 },
-      deps: [{ peer, counter: 1 }],
+      id: { peer, counter: 2, },
+      deps: [{ peer, counter: 1, }],
       lamport: 3,
       op: @types.RowOp::Update(
         tbl="t",
@@ -60,7 +60,7 @@ test "compress: consecutive events merge into one run" {
 test "compress: different peers create separate runs" {
   let events : Array[@types.Event] = [
     {
-      id: { peer: @types.PeerId("a"), counter: 0 },
+      id: { peer: @types.PeerId("a"), counter: 0, },
       deps: [],
       lamport: 1,
       op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -68,7 +68,7 @@ test "compress: different peers create separate runs" {
       ]),
     },
     {
-      id: { peer: @types.PeerId("b"), counter: 0 },
+      id: { peer: @types.PeerId("b"), counter: 0, },
       deps: [],
       lamport: 1,
       op: @types.RowOp::Insert(tbl="t", row_id="r2", values=[
@@ -85,7 +85,7 @@ test "expand roundtrip" {
   let peer = @types.PeerId("a")
   let events : Array[@types.Event] = [
     {
-      id: { peer, counter: 0 },
+      id: { peer, counter: 0, },
       deps: [],
       lamport: 1,
       op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -93,8 +93,8 @@ test "expand roundtrip" {
       ]),
     },
     {
-      id: { peer, counter: 1 },
-      deps: [{ peer, counter: 0 }],
+      id: { peer, counter: 1, },
+      deps: [{ peer, counter: 0, }],
       lamport: 2,
       op: @types.RowOp::Update(
         tbl="t",
@@ -118,7 +118,7 @@ test "OpLog::append with RLE merging" {
   let log = @oplog.OpLog::new()
   let peer = @types.PeerId("a")
   log.append({
-    id: { peer, counter: 0 },
+    id: { peer, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -126,8 +126,8 @@ test "OpLog::append with RLE merging" {
     ]),
   })
   log.append({
-    id: { peer, counter: 1 },
-    deps: [{ peer, counter: 0 }],
+    id: { peer, counter: 1, },
+    deps: [{ peer, counter: 0, }],
     lamport: 2,
     op: @types.RowOp::Update(
       tbl="t",
@@ -146,11 +146,11 @@ test "OpLog::events_after filters by known versions" {
   let peer = @types.PeerId("a")
   for i in 0..<5 {
     log.append({
-      id: { peer, counter: i },
+      id: { peer, counter: i, },
       deps: if i == 0 {
         []
       } else {
-        [{ peer, counter: i - 1 }]
+        [{ peer, counter: i - 1, }]
       },
       lamport: i + 1,
       op: @types.RowOp::Update(
@@ -161,7 +161,7 @@ test "OpLog::events_after filters by known versions" {
       ),
     })
   }
-  let known : Map[@types.PeerId, Int] = Map([])
+  let known : Map[@types.PeerId, Int32] = Map([])
   known[@types.PeerId("a")] = 2
   let after = log.events_after(known)
   let expanded = @oplog.expand(after)

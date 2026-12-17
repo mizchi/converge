@@ -5,7 +5,7 @@ struct SimpleDB {
 
 ///|
 fn SimpleDB::new() -> SimpleDB {
-  { rows: Map([]) }
+  { rows: Map([]), }
 }
 
 ///|
@@ -67,7 +67,7 @@ fn sync_to_server(
   let (frontier, versions) = doc.sync_state()
   let pending = doc.get_pending(transport.peer_versions)
   if !pending.is_empty() {
-    transport.push({ peer_id: doc.peer_id, events: pending, frontier })
+    transport.push({ peer_id: doc.peer_id, events: pending, frontier, })
   }
   ignore(versions)
 }
@@ -79,7 +79,7 @@ fn sync_from_server(
   transport : @sync.InMemoryTransport,
 ) -> Unit raise Error {
   let (_, versions) = doc.sync_state()
-  let response = transport.pull({ peer_id: doc.peer_id, known_peers: versions })
+  let response = transport.pull({ peer_id: doc.peer_id, known_peers: versions, })
   if !response.events.is_empty() {
     let ops = doc.merge_remote(response.events)
     db.apply_ops(ops)

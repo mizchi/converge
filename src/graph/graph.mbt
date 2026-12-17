@@ -8,7 +8,7 @@ pub(all) struct EventGraph {
 
 ///|
 pub fn EventGraph::new() -> EventGraph {
-  { events: Map([]), frontier: [], frontier_set: Map([]) }
+  { events: Map([]), frontier: [], frontier_set: Map([]), }
 }
 
 ///|
@@ -41,7 +41,7 @@ fn EventGraph::update_frontier(self : EventGraph, event : @types.Event) -> Unit 
 fn frontier_index_of(
   frontier : Array[@types.EventId],
   id : @types.EventId,
-) -> Int {
+) -> Int32 {
   for i, f in frontier {
     if f == id {
       return i

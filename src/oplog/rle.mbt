@@ -57,10 +57,10 @@ pub fn expand(runs : Array[@types.EventRun]) -> Array[@types.Event] {
       let deps : Array[@types.EventId] = if i == 0 {
         run.deps.copy()
       } else {
-        [{ peer: run.peer, counter: run.counter_start + i - 1 }]
+        [{ peer: run.peer, counter: run.counter_start + i - 1, }]
       }
       events.push({
-        id: { peer: run.peer, counter: run.counter_start + i },
+        id: { peer: run.peer, counter: run.counter_start + i, },
         deps,
         lamport: run.lamport_start + i,
         op,

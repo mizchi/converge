@@ -4,16 +4,16 @@
 
 ///|
 priv struct Rng {
-  mut state : Int
+  mut state : Int32
 }
 
 ///|
-fn Rng::new(seed : Int) -> Rng {
-  { state: if seed == 0 { 1 } else { seed } }
+fn Rng::new(seed : Int32) -> Rng {
+  { state: if seed == 0 { 1 } else { seed }, }
 }
 
 ///|
-fn Rng::next(self : Rng) -> Int {
+fn Rng::next(self : Rng) -> Int32 {
   let mut x = self.state
   x = x ^ (x << 13)
   x = x ^ (x >> 17)
@@ -27,7 +27,7 @@ fn Rng::next(self : Rng) -> Int {
 }
 
 ///|
-fn Rng::next_bound(self : Rng, bound : Int) -> Int {
+fn Rng::next_bound(self : Rng, bound : Int32) -> Int32 {
   self.next() % bound
 }
 
@@ -64,18 +64,18 @@ let respawn_ticks = 5
 ///|
 priv struct PlayerState {
   id : String
-  team : Int // 0=A, 1=B
-  mut x : Int
-  mut hp : Int
-  mut gold : Int
+  team : Int32 // 0=A, 1=B
+  mut x : Int32
+  mut hp : Int32
+  mut gold : Int32
   mut alive : Bool
-  mut dead_timer : Int
+  mut dead_timer : Int32
 }
 
 ///|
-fn PlayerState::new(id : String, team : Int) -> PlayerState {
+fn PlayerState::new(id : String, team : Int32) -> PlayerState {
   let spawn_x = if team == 0 { 0 } else { lane_len }
-  { id, team, x: spawn_x, hp: max_hp, gold: 0, alive: true, dead_timer: 0 }
+  { id, team, x: spawn_x, hp: max_hp, gold: 0, alive: true, dead_timer: 0, }
 }
 
 ///|
@@ -89,8 +89,8 @@ fn PlayerState::respawn(self : PlayerState) -> Unit {
 ///|
 priv struct Monster {
   id : String
-  x : Int
-  mut hp : Int
+  x : Int32
+  mut hp : Int32
   mut alive : Bool
 }
 
@@ -98,7 +98,7 @@ priv struct Monster {
 fn write_player(
   store : EphemeralStore,
   p : PlayerState,
-  tick : Int,
+  tick : Int32,
   peer : @types.PeerId,
 ) -> Unit {
   let ts = tick.to_double()
@@ -113,7 +113,7 @@ fn write_player(
 fn write_monster(
   store : EphemeralStore,
   m : Monster,
-  tick : Int,
+  tick : Int32,
   peer : @types.PeerId,
 ) -> Unit {
   let ts = tick.to_double()
@@ -127,7 +127,7 @@ fn sync_stores(
   src : EphemeralStore,
   dst : EphemeralStore,
   namespaces : Array[String],
-) -> Int {
+) -> Int32 {
   let mut merged = 0
   for ns in namespaces {
     let entries = src.get_all(ns)
@@ -141,7 +141,7 @@ fn sync_stores(
 }
 
 ///|
-fn int_abs(x : Int) -> Int {
+fn int_abs(x : Int32) -> Int32 {
   if x < 0 {
     -x
   } else {
@@ -150,7 +150,7 @@ fn int_abs(x : Int) -> Int {
 }
 
 ///|
-fn run_aram(ticks : Int, rng : Rng) -> (Int, Int) {
+fn run_aram(ticks : Int32, rng : Rng) -> (Int32, Int32) {
   let all_ns = [
     "pos", "hp", "gold", "alive", "monster_pos", "monster_hp", "monster_alive",
   ]
@@ -182,7 +182,7 @@ fn run_aram(ticks : Int, rng : Rng) -> (Int, Int) {
       let mx = 200 + rng.next_bound(600)
       let mid = "m\{monster_id_counter}"
       monster_id_counter += 1
-      monsters.push({ id: mid, x: mx, hp: monster_hp, alive: true })
+      monsters.push({ id: mid, x: mx, hp: monster_hp, alive: true, })
     }
     // 2. Handle respawns
     for p in players {
