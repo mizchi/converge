@@ -1,6 +1,6 @@
 ///|
-fn make_event_id(peer : @types.PeerId, counter : Int) -> @types.EventId {
-  { peer, counter }
+fn make_event_id(peer : @types.PeerId, counter : Int32) -> @types.EventId {
+  { peer, counter, }
 }
 
 ///|
@@ -27,7 +27,7 @@ test "InMemoryTransport: push and pull" {
     },
   ]
   let frontier = [make_event_id(peer, 1)]
-  transport.push({ peer_id: peer, events, frontier })
+  transport.push({ peer_id: peer, events, frontier, })
   assert_eq(transport.events.length(), 2)
 
   // Pull from empty known state
@@ -39,7 +39,7 @@ test "InMemoryTransport: push and pull" {
   assert_eq(expanded.length(), 2)
 
   // Pull with known state (already seen counter 0)
-  let known : Map[@types.PeerId, Int] = Map([])
+  let known : Map[@types.PeerId, Int32] = Map([])
   known[peer] = 0
   let response2 = transport.pull({
     peer_id: @types.PeerId("bob"),

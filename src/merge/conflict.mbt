@@ -1,10 +1,11 @@
 ///|
 /// Conflict grouping key: (tbl, row_id, col)
+#derive(Eq, Hash)
 struct ConflictKey {
   tbl : String
   row_id : String
   col : String
-} derive(Eq, Hash)
+}
 
 ///|
 /// Column-level LWW conflict resolution.

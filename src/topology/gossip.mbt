@@ -5,14 +5,14 @@
 
 ///|
 priv struct GossipMessage {
-  from : Int // sender index
+  from : Int32 // sender index
   entries : Array[(String, String, @ephemeral.EphemeralEntry)]
 }
 
 ///|
 /// Run a Gossip simulation.
 /// write phase = first half of ticks, drain phase = second half.
-pub fn run_gossip(config : GossipConfig, seed : Int) -> SimResult {
+pub fn run_gossip(config : GossipConfig, seed : Int32) -> SimResult {
   let rng = Rng::new(seed)
   let ns = config.base.namespaces
   let n = config.base.num_peers
@@ -27,7 +27,7 @@ pub fn run_gossip(config : GossipConfig, seed : Int) -> SimResult {
   }
   // Full mesh pipes: pipes[i][j] = pipe from i to j
   let pipes : Array[Array[NetPipe]] = []
-  let peer_pings : Array[Int] = []
+  let peer_pings : Array[Int32] = []
   for pc in config.base.ping_config {
     for _j in 0..<pc.count {
       peer_pings.push(pc.ping_ms)
@@ -87,7 +87,7 @@ pub fn run_gossip(config : GossipConfig, seed : Int) -> SimResult {
         }
         if any_new {
           let entries = collect_entries(nodes[j].store, ns)
-          re_gossip.push({ from: j, entries })
+          re_gossip.push({ from: j, entries, })
         }
       }
       if re_gossip.length() == 0 {
@@ -123,5 +123,5 @@ pub fn run_gossip(config : GossipConfig, seed : Int) -> SimResult {
       convergence_tick = tick
     }
   }
-  { topology_name: "gossip", convergence_tick, total_messages, per_tick }
+  { topology_name: "gossip", convergence_tick, total_messages, per_tick, }
 }

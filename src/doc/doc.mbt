@@ -13,7 +13,7 @@ pub(all) struct CrdtDoc {
   clock : @clock.LamportClock
   graph : @graph.EventGraph
   oplog : @oplog.OpLog
-  mut counter : Int
+  mut counter : Int32
 }
 
 ///|
@@ -34,7 +34,7 @@ fn CrdtDoc::create_event(self : CrdtDoc, op : @types.RowOp) -> @types.Event {
   let counter = self.counter
   self.counter += 1
   let event : @types.Event = {
-    id: { peer: self.peer_id, counter },
+    id: { peer: self.peer_id, counter, },
     deps: self.graph.frontier.copy(),
     lamport,
     op,
@@ -104,7 +104,7 @@ pub fn CrdtDoc::merge_remote(
 /// Get pending events for sync (events after known peer versions)
 pub fn CrdtDoc::get_pending(
   self : CrdtDoc,
-  known : Map[@types.PeerId, Int],
+  known : Map[@types.PeerId, Int32],
 ) -> Array[@types.EventRun] {
   self.oplog.events_after(known)
 }
@@ -113,6 +113,6 @@ pub fn CrdtDoc::get_pending(
 /// Get current sync state: (frontier, peer_versions)
 pub fn CrdtDoc::sync_state(
   self : CrdtDoc,
-) -> (Array[@types.EventId], Map[@types.PeerId, Int]) {
+) -> (Array[@types.EventId], Map[@types.PeerId, Int32]) {
   (self.graph.frontier.copy(), self.oplog.peer_versions)
 }

@@ -1,14 +1,15 @@
 ///|
 /// Merge result: operations to apply to local state
+#derive(Eq, Debug)
 pub(all) enum MergeOp {
   SetCell(tbl~ : String, row_id~ : String, col~ : String, value~ : @types.Value)
   InsertRow(
     tbl~ : String,
     row_id~ : String,
-    values~ : Array[(String, @types.Value)]
+    values~ : Array[(String, @types.Value)],
   )
   DeleteRow(tbl~ : String, row_id~ : String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// EG-Walker style merge.
@@ -64,7 +65,7 @@ pub fn merge(
   let winners : Map[ConflictKey, @types.Event] = Map([])
   for e in since_events {
     let (tbl, row_id, col) = op_key(e.op)
-    let key : ConflictKey = { tbl, row_id, col }
+    let key : ConflictKey = { tbl, row_id, col, }
     match winners.get(key) {
       Some(existing) => {
         let winner = resolve_lww(existing, e)

@@ -20,13 +20,13 @@ pub fn collect_entries(
 /// Pick `count` random distinct indices from 0..<total, excluding `exclude`.
 pub fn pick_random_targets(
   rng : Rng,
-  total : Int,
-  exclude : Int,
-  count : Int,
-) -> Array[Int] {
-  let targets : Array[Int] = []
+  total : Int32,
+  exclude : Int32,
+  count : Int32,
+) -> Array[Int32] {
+  let targets : Array[Int32] = []
   // Build candidate list
-  let candidates : Array[Int] = []
+  let candidates : Array[Int32] = []
   for i in 0..<total {
     if i != exclude {
       candidates.push(i)
@@ -52,7 +52,7 @@ pub fn pick_random_targets(
 pub fn count_inconsistent_pairs(
   nodes : Array[SimNode],
   namespaces : Array[String],
-) -> Int {
+) -> Int32 {
   let n = nodes.length()
   let mut inconsistent = 0
   for i in 0..<n {
@@ -103,9 +103,9 @@ pub fn count_inconsistent_pairs(
 /// namespaces that BOTH peers subscribe to.
 pub fn count_filtered_inconsistent_pairs(
   nodes : Array[SimNode],
-  subscriptions : Map[Int, Array[String]],
+  subscriptions : Map[Int32, Array[String]],
   all_namespaces : Array[String],
-) -> Int {
+) -> Int32 {
   let n = nodes.length()
   let mut inconsistent = 0
   for i in 0..<n {
@@ -175,7 +175,7 @@ pub fn count_filtered_inconsistent_pairs(
 pub fn count_total_entries(
   nodes : Array[SimNode],
   namespaces : Array[String],
-) -> Int {
+) -> Int32 {
   let mut total = 0
   for node in nodes {
     for ns in namespaces {

@@ -9,9 +9,9 @@ test "PeerId equality and hash" {
 
 ///|
 test "EventId equality" {
-  let id1 : @types.EventId = { peer: @types.PeerId("alice"), counter: 0 }
-  let id2 : @types.EventId = { peer: @types.PeerId("alice"), counter: 0 }
-  let id3 : @types.EventId = { peer: @types.PeerId("alice"), counter: 1 }
+  let id1 : @types.EventId = { peer: @types.PeerId("alice"), counter: 0, }
+  let id2 : @types.EventId = { peer: @types.PeerId("alice"), counter: 0, }
+  let id3 : @types.EventId = { peer: @types.PeerId("alice"), counter: 1, }
   assert_eq(id1, id2)
   assert_not_eq(id1, id3)
 }
@@ -51,7 +51,7 @@ test "RowOp Insert" {
 ///|
 test "Event construction" {
   let event : @types.Event = {
-    id: { peer: @types.PeerId("alice"), counter: 0 },
+    id: { peer: @types.PeerId("alice"), counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="todos", row_id="t1", values=[

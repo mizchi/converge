@@ -5,7 +5,7 @@ test "merge: two peers update different columns - both applied" {
   let peer_b = @types.PeerId("b")
   // Common ancestor: insert row
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="users", row_id="u1", values=[
@@ -16,7 +16,7 @@ test "merge: two peers update different columns - both applied" {
   g.add_event(root)
   // Local: update name
   let local_e : @types.Event = {
-    id: { peer: peer_a, counter: 1 },
+    id: { peer: peer_a, counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -30,7 +30,7 @@ test "merge: two peers update different columns - both applied" {
   let local_frontier = [local_e.id]
   // Remote: update age (concurrent)
   let remote_e : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -60,7 +60,7 @@ test "merge: same column conflict - higher lamport wins" {
   let peer_a = @types.PeerId("a")
   let peer_b = @types.PeerId("b")
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="users", row_id="u1", values=[
@@ -70,7 +70,7 @@ test "merge: same column conflict - higher lamport wins" {
   g.add_event(root)
   // Local: update name with lamport=2
   let local_e : @types.Event = {
-    id: { peer: peer_a, counter: 1 },
+    id: { peer: peer_a, counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -84,7 +84,7 @@ test "merge: same column conflict - higher lamport wins" {
   let local_frontier = [local_e.id]
   // Remote: update name with lamport=3 (higher, should win)
   let remote_e : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [root.id],
     lamport: 3,
     op: @types.RowOp::Update(
@@ -113,7 +113,7 @@ test "merge: same column same lamport - peer_id tiebreak" {
   let peer_a = @types.PeerId("a")
   let peer_b = @types.PeerId("b")
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="users", row_id="u1", values=[
@@ -123,7 +123,7 @@ test "merge: same column same lamport - peer_id tiebreak" {
   g.add_event(root)
   // Local (peer a): update with lamport=2
   let local_e : @types.Event = {
-    id: { peer: peer_a, counter: 1 },
+    id: { peer: peer_a, counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -138,7 +138,7 @@ test "merge: same column same lamport - peer_id tiebreak" {
   // Remote (peer b): update with same lamport=2
   // peer "b" > "a" lexicographically, so remote should win
   let remote_e : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -168,7 +168,7 @@ test "merge: insert + concurrent delete - delete wins" {
   let peer_a = @types.PeerId("a")
   let peer_b = @types.PeerId("b")
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="users", row_id="u1", values=[
@@ -178,7 +178,7 @@ test "merge: insert + concurrent delete - delete wins" {
   g.add_event(root)
   // Local: update
   let local_e : @types.Event = {
-    id: { peer: peer_a, counter: 1 },
+    id: { peer: peer_a, counter: 1, },
     deps: [root.id],
     lamport: 2,
     op: @types.RowOp::Update(
@@ -192,7 +192,7 @@ test "merge: insert + concurrent delete - delete wins" {
   let local_frontier = [local_e.id]
   // Remote: delete with higher lamport
   let remote_e : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [root.id],
     lamport: 3,
     op: @types.RowOp::Delete(tbl="users", row_id="u1"),
@@ -219,7 +219,7 @@ test "merge: empty remote_events with non-empty graph returns empty" {
   let g = @graph.EventGraph::new()
   let peer_a = @types.PeerId("a")
   let root : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -238,7 +238,7 @@ test "merge: 3-peer chain sync A->B->C" {
   let peer_b = @types.PeerId("b")
   // A inserts
   let e_a : @types.Event = {
-    id: { peer: peer_a, counter: 0 },
+    id: { peer: peer_a, counter: 0, },
     deps: [],
     lamport: 1,
     op: @types.RowOp::Insert(tbl="t", row_id="r1", values=[
@@ -248,7 +248,7 @@ test "merge: 3-peer chain sync A->B->C" {
   g.add_event(e_a)
   // B receives from A and updates
   let e_b : @types.Event = {
-    id: { peer: peer_b, counter: 0 },
+    id: { peer: peer_b, counter: 0, },
     deps: [e_a.id],
     lamport: 2,
     op: @types.RowOp::Update(

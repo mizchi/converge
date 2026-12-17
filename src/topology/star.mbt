@@ -8,7 +8,7 @@
 /// write_ticks: number of ticks during which peers write.
 /// drain_ticks: extra ticks with no writes to allow convergence.
 /// Returns SimResult with convergence info and message counts.
-pub fn run_star(config : SimConfig, seed : Int) -> SimResult {
+pub fn run_star(config : SimConfig, seed : Int32) -> SimResult {
   let rng = Rng::new(seed)
   let ns = config.namespaces
   let n = config.num_peers
@@ -85,5 +85,5 @@ pub fn run_star(config : SimConfig, seed : Int) -> SimResult {
       convergence_tick = tick
     }
   }
-  { topology_name: "star", convergence_tick, total_messages, per_tick }
+  { topology_name: "star", convergence_tick, total_messages, per_tick, }
 }

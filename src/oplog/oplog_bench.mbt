@@ -5,11 +5,11 @@ test "bench: compress 1000 events" (b : @bench.T) {
   let events : Array[@types.Event] = []
   for i in 0..<1000 {
     events.push({
-      id: { peer, counter: i },
+      id: { peer, counter: i, },
       deps: if i == 0 {
         []
       } else {
-        [{ peer, counter: i - 1 }]
+        [{ peer, counter: i - 1, }]
       },
       lamport: i + 1,
       op: @types.RowOp::Update(
@@ -39,7 +39,7 @@ test "bench: expand 1 run x 1000 ops" (b : @bench.T) {
     )
   }
   let runs : Array[@types.EventRun] = [
-    { peer, counter_start: 0, lamport_start: 1, deps: [], ops },
+    { peer, counter_start: 0, lamport_start: 1, deps: [], ops, },
   ]
   b.bench(fn() { b.keep(expand(runs)) })
 }
@@ -52,11 +52,11 @@ test "bench: OpLog append 1000 events" (b : @bench.T) {
     let peer = @types.PeerId("a")
     for i in 0..<1000 {
       log.append({
-        id: { peer, counter: i },
+        id: { peer, counter: i, },
         deps: if i == 0 {
           []
         } else {
-          [{ peer, counter: i - 1 }]
+          [{ peer, counter: i - 1, }]
         },
         lamport: i + 1,
         op: @types.RowOp::Update(
